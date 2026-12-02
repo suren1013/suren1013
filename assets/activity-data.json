@@ -1,12 +1,12 @@
 {
   "username": "suren1013",
   "source": "https://github.com/users/suren1013/contributions",
-  "refreshed_on": "2026-12-02",
+  "refreshed_on": "2026-12-03",
   "timezone": "Asia/Calcutta",
   "range_start": "2025-11-30",
-  "range_end": "2026-12-01",
-  "total": 235,
-  "active_days": 48,
+  "range_end": "2026-12-02",
+  "total": 232,
+  "active_days": 47,
   "days": [
     {
       "date": "2025-11-30",
@@ -1820,13 +1820,13 @@
     },
     {
       "date": "2026-11-27",
-      "count": 2,
+      "count": 1,
       "level": 1
     },
     {
       "date": "2026-11-28",
-      "count": 2,
-      "level": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-11-29",
@@ -1840,6 +1840,11 @@
     },
     {
       "date": "2026-12-01",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-02",
       "count": 0,
       "level": 0
     }
