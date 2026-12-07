@@ -1,64 +1,78 @@
 # Profile art direction
 
-This is a GitHub profile README, with original raster artwork inspired by the brutalist architecture, suspended geometry, and vermilion lighting of Remedy Entertainment's Control. No official game assets or logos are included.
+The profile uses an editorial visual system: charcoal (`#111416`), warm ivory (`#f0ece3`), muted champagne (`#c4ad83`), serif display typography and restrained sans-serif labels. The main layout uses original raster artwork and genuine project captures, with selectable Markdown for all meaningful descriptions and links.
 
-## Assets
+## Preserved 3D elements
 
-- `control-cover.png`: original cover generated with the built-in image generation tool. The exact prompt is recorded below.
-- `hedron-study.gif`: original Blender-rendered 3D animation. 240 frames, 20 fps, twelve-second loop. Includes a rotating icosahedron and 14 floating concrete blocks. It is an atmospheric illustration, not a CFD or engineering result.
-- `hedron-study-still.png`: stationary alternative. Replace the GIF reference in the README with this file to disable motion.
-- The previous graphics are retained in assets for reference, but the README no longer uses them.
+- `assets/hedron-study.gif` and `assets/hedron-study-still.png` are byte-for-byte unchanged. The original twelve-second animation contains a rotating hedron and suspended blocks.
+- The contribution calendar remains a 3D column landscape. It has the new palette and fresh validated data; height and colour encode GitHub's intensity levels.
+- Existing SVGs and previous Control-inspired assets remain in the repository. They are not dependencies of the new layout. The retained hedron is the intentional visual connection to the earlier profile.
 
-The profile now has six distinct visual sections: personal dossier, project evidence, research spotlight, method and tools, public activity, and contact. The original cover and smooth hedron remain. Repeated typography plates have been combined into fewer editorial boards.
+## New artwork and motion
 
-`dossier-emblem.png` and `heat-sink-concept.png` are original Blender renders. The heat sink is conceptual geometry: the red lighting is artistic and conveys no measured temperature or CFD results. `project-captures.json` records public source revisions, demo inputs, and capture provenance. All three project panels use genuine interface screenshots, with links to full captures for inspection.
+`tools/render_masthead_3d.py` creates an original continuous, full-twist satin-metal band in Blender. It uses studio lighting, Cycles, AgX and denoising. `assets/continuity-study.png` is the transparent source render; it is an artistic study, not an engineering result.
 
-The new editorial panels keep every heading, label, numeral, metric, photo, and reading surface stationary. A red registration sweep is confined to the empty bottom margin. It follows a twelve-second cosine cycle at 20 fps, slowing to zero at both ends rather than jumping from right to left. Phases are offset across panels. A fixed image palette prevents text and screenshot colours from flickering between GIF frames. Title wipes, floating text, cycling labels, and moving principle highlights remain removed.
+`tools/render_premium.py` composes the masthead and three project cards. Segoe UI and Georgia are used on Windows; DejaVu Sans/Serif are fallback fonts on Linux. Different fonts can produce slightly different layouts.
 
-The 3D loop now lasts twelve seconds rather than four, rendered with twice the previous sampling and an exact 50 ms GIF cadence. Cyclic motion avoids an abrupt loop reset. These choices reduce visual distraction; they are not a guarantee of comfort for every viewer. GitHub README images cannot expose reliable pause controls or honor reduced-motion CSS. The profile therefore links to `STILL.md` at the top, providing the complete same-content design with zero animated assets.
+The masthead has a twelve-second decorative float, sampled on a 50 ms grid. Text does not move. GIF encoding merges identical positions during slow motion; the encoded frame count is consequently smaller than the 240 sampled frames. All frames share one palette to prevent typography shimmer.
 
-All meaningful profile copy remains selectable Markdown inside expandable descriptions and text versions. Images have descriptive alt text, and contact/project links remain independent of the artwork. GitHub controls the surrounding page styling. No external image services, JavaScript, or CSS dependencies are required to display the profile.
+Below 600 CSS pixels, the profile selects dedicated static artwork with larger text. The original hedron also becomes still on narrow screens. `STILL.md` contains the complete profile with no animated assets at any width. GitHub supplies the surrounding layout; the profile does not depend on JavaScript, custom CSS or remote badge/image services.
 
-Responsive `<picture>` elements select compact stationary panels below 600 pixels, with larger stacked headings and labels instead of shrinking desktop boards. The desktop artwork remains the fallback. Both profile versions use the same compact PNGs; the still version also replaces the hedron loop. This uses [GitHub-supported picture markup](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax). Full interface captures and selectable descriptions remain available at every width.
+## Content and evidence
 
-## Rebuild the editorial profile
+`profile/content.json` owns the profile copy and project metadata. `tools/assemble_profile.mjs` produces both Markdown editions from it. Edit source copy first, then rebuild the images when their text changes, and assemble both editions.
 
-The source copy lives in `profile/content.json`. Run `node tools/assemble_profile.mjs` to regenerate both README variants without duplicating or losing selectable descriptions. The complete still version uses the same copy and all static PNG assets. New one-line project captions and full-capture links remain visible outside expandable sections, including on narrow screens.
+The project cards now use genuine walkthrough states captured on 7 December 2026. The original authentic screenshots captured on 4 October 2026 remain available. `assets/project-captures.json` records their source revisions and demo inputs. The captures are historical examples, not current results or portfolio achievement metrics. The CLV description identifies its formula-based calculation. The casting tool's design flags are not presented as independently validated manufacturing outcomes. The election description does not claim the old deployment is currently available.
 
-Install `tools/requirements.txt` in a Python 3.11 environment. On Windows with Arial and Impact installed, run `python tools/render_profile.py` to compose the dossier, project, research, method, and contact panels. Genuine captures must exist first; this renderer fails rather than substituting an invented screenshot. Run Blender 4.2 with `--background --python tools/render_editorial_3d.py` to rebuild the original emblem and conceptual heat sink. The original typography renderer remains available for archived assets but its plates are no longer the main profile layout.
+## Rebuild
 
-Run `python tools/render_mobile.py` after the desktop renders to build the compact static panels, then assemble both Markdown files. Run `python tools/verify_motion.py` to check twelve-second timing, stationary reading regions, and sweep continuity across all seven editorial animations.
-
-## Public activity refresh
-
-`python tools/activity.py --username suren1013 --output-dir assets` fetches the public contribution calendar, validates dates and tooltip counts, and generates `activity-data.json`, `activity-landscape.png`, `activity-landscape-mobile.png`, and `activity-summary.md`. Both activity images are stationary. Heights and colours represent GitHub intensity levels; totals sum the publicly displayed daily counts. These numbers do not imply the contents of private repositories or measure engineering quality.
-
-The GitHub Actions workflow runs at `02:00 UTC` (07:30 IST) and supports manual dispatch. It uses the repository token for Git commits, needs no personal token, and stages only the four activity files. Scheduling becomes active when the workflow reaches the repository's default branch; GitHub may delay scheduled runs. Fetch, parse, and render failures occur before output replacement, preserve the previous successful artwork and refresh date, and fail the job visibly. Source markup changes or a public calendar more than fourteen days out of date are rejected. Linux rendering installs DejaVu fonts; the renderer uses those when Windows fonts are unavailable.
-
-Run `python -m unittest discover -s tests -v` and `node tools/verify_profile.mjs` for calendar validation, failure preservation, source-copy retention, and asset checks.
-
-## Rebuild the animation
-
-Requirements: Blender 4.2 and FFmpeg. The renderer uses the static Arial Bold font installed on Windows at C:/Windows/Fonts/arialbd.ttf; adjust this path on other platforms.
-
-Run from the repository root:
+From the repository root, with Node.js, Python 3.11+ and Pillow installed:
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 4.2/blender.exe' --background --python tools/render_control.py
-& 'C:/Program Files/Shutter Encoder/Library/ffmpeg.exe' -y -framerate 20 -i build/frames/%04d.png -filter_complex '[0:v]split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3' -frames:v 240 -loop 0 assets/hedron-study.gif
-Copy-Item build/frames/0001.png assets/hedron-study-still.png
+python -m pip install -r tools/requirements.txt
+python tools/render_premium.py
+python tools/render_walkthroughs.py
+node tools/assemble_profile.mjs
 ```
 
-Intermediate frames are ignored by Git.
+The committed source sculpture makes Blender optional for rebuilding the layout. To rerender it with Blender 5.x (validated with 5.3):
 
-## Cover generation prompt
+```powershell
+& 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe' --background --python tools/render_masthead_3d.py -- --preview
+& 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe' --background --python tools/render_masthead_3d.py
+python tools/render_premium.py
+python tools/render_walkthroughs.py
+node tools/assemble_profile.mjs
+```
 
-Built-in image generation tool; opaque background.
+The first command makes a small sample in ignored `build/`; inspect it before producing the full render. `--still-only` on the premium renderer is useful for iterating on stationary panels, but a complete rebuild must omit it to synchronize the animated masthead.
 
-Use case: stylized-concept
-Asset type: ultra-wide GitHub profile cover, 1536x640 landscape.
-Primary request: a premium cinematic title card inspired by Remedy Entertainment's Control: monumental brutalist concrete architecture, paranormal suspended cuboids, one enormous dark fractured polyhedral hedron on the RIGHT half, a deep vermilion light slicing into an ash-grey concrete chamber. Original artwork, no game screenshots.
-Composition: restrained editorial title card. Left half is dark charcoal negative space, right half detailed cinematic physical architecture and suspended concrete monoliths. Sharp photographic concrete texture, volumetric dust, physically lit 3D materials, sophisticated film art direction. Very limited palette black, warm grey, bone white, intense vermilion.
-Text verbatim: "SURENDHER" large condensed white uppercase on the left, smaller line below "MECHANICAL ENGINEERING / COMPUTATION". Small top-left "INDEPENDENT ENGINEERING PRACTICE", small bottom-left "PHYSICS → MODELS → WORKING SYSTEMS".
-Avoid: SVG illustration, gradients-as-design, gaming HUD, cyberpunk neon, decorative icons, logos, official game branding, badges, illegible text, cheesy sci-fi. Architecture and typography should feel like a museum exhibition poster and a Control art book cover.
+Legacy renderers remain available for the earlier assets; they are not part of the new build.
 
+## Contribution refresh
+
+`python tools/activity.py --username suren1013 --output-dir assets` fetches, validates and renders the public calendar. The existing workflow schedules this at 02:00 UTC / 07:30 IST and permits manual dispatch. GitHub may delay scheduled runs.
+
+Fetch, parse and render failures occur before output replacement, preserving the last successful snapshot. The actual refresh date stays visible in both artwork and the readable summary. Calendar intensity does not measure engineering quality.
+
+## Verification
+
+```powershell
+node tools/verify_profile.mjs
+python tools/verify_motion.py
+python -m unittest discover -s tests -v
+```
+
+The checks cover source-copy inclusion, local assets and links, navigation targets, still-edition parity, original 3D checksums, generated-file freshness, animation timing, stationary typography and calendar validation. See `VALIDATION.md` for the reviewed viewports and remaining limits.
+
+## Walkthroughs, current work and career shortcuts
+
+The three project cards cycle through three observed application states over twelve seconds. Each state is held for 3.4 seconds, followed by a 0.6-second dissolve inside the screenshot region. These are edited screenshot walkthroughs, not continuous screen recordings. The titles, frames and captions stay stationary. Mobile sources and the no-motion edition use the first state.
+
+The nine original JPEG captures, action sequence, application revisions where known, capture date and source hashes live in `assets/walkthroughs/manifest.json`. Casting shows geometry editing and the built-in riser reduction, retaining the resulting borderline flag. CLV uses the bundled public Online Retail CSV, analyzed with native controls, then visits Dashboard, RFM Segmentation and customer 14646. Election shows the deployed application's map, table and Coimbatore search; placeholder candidate/constituency data is identified in the profile description and manifest.
+
+Run `python tools/render_walkthroughs.py` after the premium renderer to regenerate the three animations, their still/mobile alternatives and the current-work card. It fails if source captures are missing. New screenshots must be captured from the real app and their actions/provenance updated before rendering.
+
+The `building` object in `profile/content.json` owns the Resonant Engine card: name, summary, status, latest milestone, next direction, update date and stack. The latest milestone is sourced from Resonant's 0.6.0 documentation; post-0.6 directions are explicitly open. Update the date when reviewing the status, rather than automatically advancing it during builds. The same information is selectable in the expandable project-status table.
+
+The `career` object owns the résumé and portfolio destinations and their verification date. Both public URLs returned HTTP 200 on 7 December 2026. The résumé is the existing printable HTML engineering profile, with its own Print / Save as PDF control. The public portfolio is its existing deployed version; this task does not publish the separate local portfolio revision.

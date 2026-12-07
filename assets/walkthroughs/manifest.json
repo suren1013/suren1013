@@ -1,0 +1,82 @@
+{
+  "captured_on": "2026-12-07",
+  "method": "Observed native UI interactions in the real applications; held screenshots with short dissolves, not continuous screen recordings.",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "cycle_ms": 12000,
+  "hold_ms": 3400,
+  "transition_frames": 12,
+  "frame_ms": 50,
+  "projects": [
+    {
+      "id": "casting",
+      "source": "https://github.com/suren1013/Casting-Assistant",
+      "revision": "f4726fbcfcf4dc641de0c3929e10fccfe2d57f9d",
+      "environment": "Local application, unchanged calculation code. No AI review requested.",
+      "steps": [
+        {
+          "image": "casting-default.jpg",
+          "action": "Default plate: 300 x 200 x 20 mm",
+          "sha256": "89f2e02fbc9f65e7c752a70154d39eaf47dc58de8160cba00191e3ec568c1bd8"
+        },
+        {
+          "image": "casting-geometry.jpg",
+          "action": "Set length 450, average thickness 30, thickest section 30 mm",
+          "sha256": "eaa25b714b31d98106626816b8daa0365bf643eaece0f08766ea38136f740452"
+        },
+        {
+          "image": "casting-riser.jpg",
+          "action": "Use Smart Optimize (-10%); retain the borderline safety flag",
+          "sha256": "2840e8556f962e831a4cb4aa08164f6242a6735247c07bb7cdc256f66bc266f7"
+        }
+      ]
+    },
+    {
+      "id": "clv",
+      "source": "https://github.com/suren1013/customer-clv-dashboard",
+      "revision": "de138a8f83c4a56916e18f19708541a53ec9f69e",
+      "environment": "Local application. Bundled public Online Retail (1).csv analyzed through Use Dataset and Analyze Dataset. Pre-existing Python compatibility patch in ignored checkout; no calculation changes.",
+      "steps": [
+        {
+          "image": "clv-dashboard.jpg",
+          "action": "Open calculated Executive Dashboard",
+          "sha256": "370a4b3ae3be9d97357c28bb6bf1edcb9568470a7239021785a211648af74be1"
+        },
+        {
+          "image": "clv-segments.jpg",
+          "action": "Open RFM Segmentation",
+          "sha256": "42646c2bfc963666a4f8e3884bae10aa9ef50bd2d93c49251f1e90fc1e334f1e"
+        },
+        {
+          "image": "clv-customer.jpg",
+          "action": "Open Customer Explorer and select 14646",
+          "sha256": "f4c49ef70d2d0e111575b0f9ff0b9484da11207541e484c1bdd773ffb311f057"
+        }
+      ]
+    },
+    {
+      "id": "election",
+      "source": "https://tn-election-dashboard-2026-1096783328687.us-west1.run.app",
+      "environment": "Public deployed interface. Revision not established for this capture. Candidate labels and constituency assignments include placeholders; this is not verified results data.",
+      "steps": [
+        {
+          "image": "election-map.jpg",
+          "action": "Map view",
+          "sha256": "e47b76382de05349748adeb27c6870f605ac3d661b8eac72b9457b57d4c2059a"
+        },
+        {
+          "image": "election-table.jpg",
+          "action": "Switch to Table",
+          "sha256": "c346f22e159dbd176ddd6002842469ad7496658813f8217517b19e1604b8bb2f"
+        },
+        {
+          "image": "election-search.jpg",
+          "action": "Search Coimbatore; two matches",
+          "sha256": "845c7060b32f8a04451b85b5f6ef2f1122b27ef20dffdc5a0c70276c15cbef61"
+        }
+      ]
+    }
+  ]
+}

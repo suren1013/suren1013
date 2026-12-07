@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont
 
 IST = timezone(timedelta(hours=5, minutes=30))
-INK, PAPER, MUTED, RED = '#111214', '#e5e1d8', '#aeaea7', '#ca5148'
+INK, PAPER, MUTED, GOLD = '#111416', '#f0ece3', '#a6aaa9', '#c4ad83'
 OUTPUTS = ('activity-data.json', 'activity-landscape.png', 'activity-summary.md', 'activity-landscape-mobile.png')
 
 def font(size, bold=False):
@@ -87,69 +87,91 @@ def fetch_calendar(username):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}', username):
         raise ValueError('Invalid GitHub username')
     req = Request(f'https://github.com/users/{username}/contributions', headers={
-        'User-Agent': 'ControlProfileActivity/1.0', 'Accept': 'text/html', 'Accept-Language': 'en-US'})
+        'User-Agent': 'SurenProfileActivity/2.0', 'Accept': 'text/html', 'Accept-Language': 'en-US'})
     with urlopen(req, timeout=30) as response:
         body = response.read(4_000_001)
     if len(body) > 4_000_000:
         raise ValueError('Unexpected calendar response size')
     return body.decode('utf8')
 
-def render_landscape(data):
-    # Supersampling gives crisp physical faces and stable typography at README scale.
-    scale, width, height = 2, 1200, 660
-    image = Image.new('RGB', (width*scale, height*scale), INK)
+
+def calendar_art(data, mobile=False):
+    """An isometric calendar; every column maps to one validated public day."""
+    width, height = (720, 584) if mobile else (1600, 620)
+    image = Image.new('RGB', (width, height), INK)
     draw = ImageDraw.Draw(image)
+    margin = 36 if mobile else 64
     def text(x, y, value, size=18, color=PAPER, bold=False):
-        draw.text((x*scale,y*scale), value, font=font(size*scale,bold), fill=color)
-    def poly(points, fill, outline=None):
-        draw.polygon([(int(x*scale),int(y*scale)) for x,y in points], fill=fill, outline=outline)
-    text(40,25,'PUBLIC ACTIVITY / A CONCRETE RECORD',15,MUTED,True)
-    text(40,63,'THE WORK ACCUMULATES.',43,PAPER,True)
-    for x, value, label in [(40,str(data['total']),'PUBLIC CONTRIBUTIONS'),(400,str(data['active_days']),'ACTIVE DAYS'),(745,data['range_end'],'LATEST CALENDAR DAY')]:
-        text(x,137,value,32,RED,True)
-        text(x,180,label,13,MUTED,True)
+        draw.text((x, y), value, font=font(size, bold), fill=color, anchor='lt')
+    text(margin, 32 if mobile else 42, 'PUBLIC ACTIVITY', 17, GOLD, True)
+    text(margin, 78, 'A practice, in progress.', 38 if mobile else 49)
+    top = 238 if mobile else 205
+    if mobile:
+        stats = [(margin, 145, str(data['total']), 'contributions'),
+                 (352, 145, str(data['active_days']), 'active days')]
+    else:
+        stats = [(1085, 49, str(data['total']), 'contributions'),
+                 (1350, 49, str(data['active_days']), 'active days')]
+    for x, y, value, label in stats:
+        text(x, y, value, 43 if mobile else 52, PAPER)
+        text(x, y + (49 if mobile else 63), label, 18, MUTED)
     start = date.fromisoformat(data['range_start'])
-    start -= timedelta(days=(start.weekday()+1)%7)
-    tiles=[]
-    # Seven weekdays recede diagonally; chronological weeks advance to the right.
+    start -= timedelta(days=(start.weekday()+1) % 7)
+    weeks = (date.fromisoformat(data['range_end'])-start).days // 7 + 1
+    # Keep the existing 3D calendar concept, with quieter tones and accurate data.
+    factor = (width - margin*2) / (weeks*25 + 92)
+    vertical = .8 if mobile else 1.35
+    colors = ('#30383a', '#66705e', '#969779', '#b6ad89', '#e2cda6')
+    faces = [
+        ('#202729', '#171e20', colors[0]),
+        ('#414c40', '#303a32', colors[1]),
+        ('#656b50', '#494e3e', colors[2]),
+        ('#817a59', '#5d5944', colors[3]),
+        ('#a18c65', '#736448', colors[4]),
+    ]
+    columns = []
+    seen_months, months = set(), []
     for item in data['days']:
-        offset=(date.fromisoformat(item['date'])-start).days
-        week,weekday=divmod(offset,7)
-        x=100+week*18+weekday*12
-        y=395+weekday*7-week*1.5
-        h=3+item['level']*17
-        tiles.append((y,x,weekday,h,item))
-    faces=[('#242629','#1b1d20','#303235'),('#5c5550','#3c3936','#877d72'),('#786b5f','#4e453e','#b1a08d'),('#934e44','#613b34','#c87360'),('#b85e50','#7a3c35','#e39476')]
-    for y,x,weekday,h,item in sorted(tiles):
-        left,right,top=faces[item['level']]
-        a,b,c,d=(x,y-h),(x+10,y-h-5),(x+20,y-h),(x+10,y-h+5)
-        poly([a,d,(x+10,y+5),(x,y)],left,'#17181a')
-        poly([d,c,(x+20,y),(x+10,y+5)],right,'#17181a')
-        poly([a,b,c,d],top,'#17181a')
-    seen_months=set()
-    for item in data['days']:
-        day=date.fromisoformat(item['date'])
-        key=(day.year,day.month)
+        day = date.fromisoformat(item['date'])
+        week, weekday = divmod((day-start).days, 7)
+        x = margin + (week*25 + weekday*14)*factor
+        y = top + (137 + weekday*8-week*.65)*vertical
+        height = (4+item['level']*22)*vertical
+        columns.append((y, x, height, item['level']))
+        key = (day.year, day.month)
         if key not in seen_months:
             seen_months.add(key)
-            # Skip a short leading partial month to avoid overlapping labels.
-            if day==date.fromisoformat(data['range_start']) and (day+timedelta(days=5)).month!=day.month:
-                continue
-            week=(day-start).days//7
-            text(98+week*18,460-week*1.5,day.strftime('%b').upper(),12,MUTED)
-    text(40,528,f"{data['range_start']}  —  {data['range_end']}",16,PAPER)
-    text(40,559,'ONE COLUMN / ONE DAY. HEIGHT AND COLOUR / GITHUB INTENSITY LEVEL.',13,MUTED)
-    text(40,594,f"REFRESHED {data['refreshed_on']} IST / PUBLIC CALENDAR ONLY",13,MUTED)
-    text(810,529,'LESS',12,MUTED)
-    for level in range(5):
-        x=858+level*28
-        draw.rectangle((x*scale,531*scale,(x+20)*scale,551*scale),fill=faces[level][2])
-    text(1008,529,'MORE',12,MUTED)
-    draw.rectangle((40*scale,631*scale,1160*scale,632*scale),fill='#343638')
-    draw.rectangle((40*scale,630*scale,160*scale,633*scale),fill=RED)
-    out=io.BytesIO()
-    image.resize((width,height),Image.Resampling.LANCZOS).save(out,format='PNG',optimize=True)
+            months.append((week, day.strftime('%b')))
+    for y, x, height, level in sorted(columns):
+        left, right, face = faces[level]
+        dx, dy = 13*factor, 6*vertical
+        a, b, c, d = (x,y-height),(x+dx,y-height-dy),(x+2*dx,y-height),(x+dx,y-height+dy)
+        draw.polygon([a,d,(x+dx,y+dy),(x,y)], fill=left)
+        draw.polygon([d,c,(x+2*dx,y),(x+dx,y+dy)], fill=right)
+        draw.polygon([a,b,c,d], fill=face)
+    last_label = -100
+    for week, label in months:
+        if week-last_label >= (7 if mobile else 3):
+            text(margin+(week*25+42)*factor, top+(207-week*.65)*vertical, label, 14 if mobile else 17, MUTED)
+            last_label = week
+    footer = 449 if mobile else 538
+    draw.line((margin, footer-20, width-margin, footer-20), fill='#34393b', width=1)
+    text(margin, footer, f"{data['range_start']}  —  {data['range_end']}", 19 if mobile else 20, PAPER)
+    text(margin, footer+38, f"Refreshed {data['refreshed_on']} IST · Public calendar", 17, MUTED)
+    legend_y = footer+83 if mobile else footer+5
+    legend_x = margin if mobile else 1168
+    text(legend_x, legend_y, 'Less', 15, MUTED)
+    for level, color in enumerate(colors):
+        x = legend_x+50+level*25
+        draw.rounded_rectangle((x, legend_y, x+17, legend_y+17), radius=2, fill=color)
+    text(legend_x+185, legend_y, 'More', 15, MUTED)
+    out = io.BytesIO()
+    image.save(out, format='PNG', optimize=True)
     return out.getvalue()
+
+
+def render_landscape(data):
+    return calendar_art(data)
 
 def update(username, output_dir, *, fetcher=fetch_calendar, today=None):
     today = today or datetime.now(IST).date()
@@ -161,7 +183,7 @@ def update(username, output_dir, *, fetcher=fetch_calendar, today=None):
     png=render_landscape(data)  # All fetch/parse/render work precedes any replacement.
     summary=(f"Public contribution calendar for **{username}**: **{data['total']} contributions**, "
              f"**{data['active_days']} active days**, {data['range_start']} through {data['range_end']}. "
-             f"Refreshed {data['refreshed_on']} IST. Heights represent GitHub's intensity levels; "
+             f"Refreshed {data['refreshed_on']} IST. Column heights and colours represent GitHub's intensity levels; "
              "this is activity context, not a measure of engineering quality.\n")
     mobile=render_mobile_landscape(data,png)
     payloads=(json.dumps(data,indent=2).encode()+b'\n',png,summary.encode(),mobile)
@@ -180,26 +202,8 @@ def update(username, output_dir, *, fetcher=fetch_calendar, today=None):
             temporary.unlink(missing_ok=True)
     return data
 
-def render_mobile_landscape(data,png):
-    image=Image.new('RGB',(600,655),INK);draw=ImageDraw.Draw(image)
-    def text(x,y,value,size=22,color=PAPER,bold=False):draw.text((x,y),value,font=font(size,bold),fill=color)
-    text(28,22,'05 / PUBLIC ACTIVITY',19,MUTED,True)
-    text(28,66,'THE WORK',39,PAPER,True)
-    text(28,114,'ACCUMULATES.',39,PAPER,True)
-    text(28,185,str(data['total']),45,RED,True);text(295,185,str(data['active_days']),45,RED,True)
-    text(28,239,'VISIBLE CONTRIBUTIONS',17,MUTED,True);text(295,239,'ACTIVE DAYS',17,MUTED,True)
-    chart=Image.open(io.BytesIO(png)).crop((80,220,1140,490)).resize((544,139),Image.Resampling.LANCZOS)
-    image.paste(chart,(28,284))
-    text(28,439,f"{data['range_start']} — {data['range_end']}",23)
-    text(28,484,'ONE COLUMN / ONE DAY',20,MUTED,True)
-    text(28,519,'HEIGHT / GITHUB INTENSITY LEVEL',18,MUTED)
-    text(28,550,'LESS',15,MUTED)
-    for level,color in enumerate(('#303235','#877d72','#b1a08d','#c87360','#e39476')):
-        draw.rectangle((82+level*28,551,102+level*28,569),fill=color)
-    text(230,550,'MORE',15,MUTED)
-    text(28,590,f"REFRESHED {data['refreshed_on']} IST",19,MUTED,True)
-    draw.rectangle((28,624,572,625),fill='#343638');draw.rectangle((28,622,110,626),fill=RED)
-    buffer=io.BytesIO();image.save(buffer,format='PNG',optimize=True);return buffer.getvalue()
+def render_mobile_landscape(data, png):
+    return calendar_art(data, mobile=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

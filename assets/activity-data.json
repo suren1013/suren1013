@@ -5,8 +5,8 @@
   "timezone": "Asia/Calcutta",
   "range_start": "2025-12-07",
   "range_end": "2026-12-07",
-  "total": 232,
-  "active_days": 47,
+  "total": 233,
+  "active_days": 48,
   "days": [
     {
       "date": "2025-12-07",
@@ -1835,8 +1835,8 @@
     },
     {
       "date": "2026-12-07",
-      "count": 0,
-      "level": 0
+      "count": 1,
+      "level": 1
     }
   ]
 }

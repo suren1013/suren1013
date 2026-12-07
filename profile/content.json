@@ -1,16 +1,94 @@
 {
-  "intro": "I am a Mechanical Engineering student building at the intersection of **engineering and software**. My work usually starts with a physical system—heat transfer, fluid flow, machine design, or engineering data—and asks how computation can help us understand it, improve it, or make it easier to use.\n\nI use AI to shorten the distance between an idea and a working prototype, while keeping the engineering assumptions, architecture, and decisions grounded in the real problem.",
-  "status": "| WORKSHOP STATUS | |\n| :--- | :--- |\n| **Now building** | Engineering tools, simulations, and useful software |\n| **Current focus** | Thermal engineering + forced-air cooling + CFD |\n| **Learning** | OpenFOAM, numerical methods, and better engineering code |\n| **Operating on** | Curiosity, clear reasoning, and systems that actually work |",
-  "disciplines": "| 01 / Mechanical | 02 / Simulation | 03 / Software |\n| :--- | :--- | :--- |\n| Heat transfer, thermal systems, machine design, and engineering problem-solving. | CFD, FEA, numerical modelling, and translating physical systems into computable models. | Web tools, automation, AI-assisted workflows, and software built around engineering needs. |",
-  "current": "My present focus is **thermal engineering and CFD**, including an OpenFOAM-based study of forced-air cooling for avionics heat sinks.\n\nAlongside simulation work, I build dashboards, workflow automations, and small developer utilities. I am especially interested in projects where software does more than display information—it becomes part of the engineering workflow itself.\n\nLong term, I want to work on large-scale aerospace and space systems, especially thermal management, fluid mechanics, structures, and rotating space habitats.",
-  "palette": "| Engineering | Code | Tools |\n| :--- | :--- | :--- |\n| OpenFOAM · ANSYS · SolidWorks · CFD · FEA · Heat Transfer | Python · TypeScript · JavaScript · React · Next.js · Java | Git · GitHub · VS Code · LangChain |",
-  "principles": "1. Understand the physical system before abstracting it.\n2. Make assumptions visible and results measurable.\n3. Build the smallest useful version, then validate it.\n4. Use AI to accelerate judgment—not replace it.\n5. Close the loop: learn from the result and improve the model.\n\n> Understand the system. Build the simplest useful version. Then make it better.",
-  "workflow": "**Question** — Define the physical system, the constraints, and the decision the work needs to support.\n\n**Model** — Make the assumptions explicit. Choose the physics and the level of detail the problem needs.\n\n**Simulate** — Explore behaviour and compare alternatives. Keep the inputs and outputs traceable.\n\n**Validate** — Check whether the result makes physical sense. Make uncertainty and limitations visible.\n\n**Build** — Turn the result into something useful: an engineering decision, an interactive tool, or a repeatable workflow. Learn from the outcome and improve the model.\n\nThree questions guide the loop: **What are we assuming? What would change the result? What evidence would make us trust it?**",
-  "research": "**Current focus / Thermal systems** — Forced-air cooling for avionics heat sinks, heat transfer, and OpenFOAM-based CFD. The connection between a physical cooling problem and a computable model is at the centre of this work.\n\n**Continuing study / Fluid mechanics and computation** — OpenFOAM, numerical methods, and better engineering code. I am interested in the point where understanding a flow becomes a useful engineering decision.\n\n**Long-term interests / Aerospace and space systems** — Thermal management, fluid mechanics, structures, and rotating space habitats. My long-term aim is to contribute to large-scale aerospace and space systems.",
-  "collaboration": "- **Thermal engineering & CFD** — A physical cooling problem with clear geometry, constraints, and a question to investigate.\n- **Engineering software** — A calculation or workflow that could become a useful interactive tool.\n- **Data & automation** — A repeated process that needs clearer validation, cleaner inputs, or a better route from analysis to export.\n\nAn initial conversation can start with the problem, the available inputs, and the outcome you want to reach.",
+  "name": "Surendher",
+  "discipline": "MECHANICAL ENGINEERING + COMPUTATION",
+  "headline": [
+    "Engineering,",
+    "made tangible."
+  ],
+  "tagline": "Physical systems. Thoughtful software.",
+  "intro": "I’m a Mechanical Engineering student working across **thermal systems, simulation, and software**. I turn physical problems into models, then build tools that make those models useful.",
+  "approach": "My work starts with the physics: what matters, what we’re assuming, and how we’ll check the result. I use AI to accelerate prototyping while keeping engineering decisions grounded in the problem.",
   "projects": [
-    "**Problem** — Early casting design requires several connected decisions around geometry, feeding, riser sizing, material use, and process risk.\n\n**Built** — An interactive engineering dashboard that calculates casting and riser modulus, yield, feeding distance, material waste and cost, and design-risk flags across six alloys, supported by a 3D riser schematic.",
-    "**Problem** — Raw transaction data needs substantial validation and transformation before it can support useful customer decisions.\n\n**Built** — An upload-to-export analytics workflow with CSV validation, a 10-step cleaning pipeline, 12 customer metrics, seven RFM segments, CLV calculation, customer exploration, and CSV, Excel, PDF, and PNG exports.",
-    "**Problem** — Live election results are easier to understand when seat movement, constituency status, and the majority threshold are visible in one place.\n\n**Built** — A deployed dashboard covering 234 constituencies with 60-second data refresh, party and alliance aggregation, search and filtering, and majority tracking."
-  ]
+    {
+      "id": "casting",
+      "name": "Casting Assistant",
+      "category": "ENGINEERING SOFTWARE",
+      "url": "https://github.com/suren1013/Casting-Assistant",
+      "image": "walkthroughs/casting-default.jpg",
+      "headline": [
+        "Better casting",
+        "decisions."
+      ],
+      "summary": "An interactive workspace for casting and riser design: compare modulus, feeding distance, yield, and risk across six alloys, with a 3D riser schematic.",
+      "stack": "TypeScript · React · React Three Fiber",
+      "detail": "Connects geometry, alloy properties, riser sizing, material use, and process-risk flags in one interface. The walkthrough starts at the defaults, changes the plate length to 450 mm and thickness to 30 mm, then applies the built-in riser reduction. The final borderline flag is retained so the trade-off is visible. These are educational tool outputs.",
+      "walkthrough": "Walkthrough: edit casting geometry, then compare the reduced riser. Watch the modulus, yield, and safety flag change."
+    },
+    {
+      "id": "clv",
+      "name": "Customer CLV Dashboard",
+      "category": "DATA & ANALYTICS",
+      "url": "https://github.com/suren1013/customer-clv-dashboard",
+      "image": "walkthroughs/clv-dashboard.jpg",
+      "headline": [
+        "From transactions",
+        "to understanding."
+      ],
+      "summary": "A complete transaction-analysis workflow: validate and clean CSV data, explore customer metrics, segment with RFM, calculate formula-based CLV, and export reports.",
+      "stack": "Python · Streamlit · Pandas · Plotly",
+      "detail": "Includes a 10-step cleaning pipeline, 12 customer metrics, seven RFM segments, and CSV, Excel, PDF, and PNG exports. CLV uses a traditional formula rather than a trained prediction model. The capture uses bundled public demo data.",
+      "walkthrough": "Walkthrough: open the dashboard, inspect RFM segments, then explore demo customer 14646."
+    },
+    {
+      "id": "election",
+      "name": "TN Election Live Dashboard",
+      "category": "INFORMATION DESIGN",
+      "url": "https://github.com/suren1013/TN-Election-Live-Dashboard",
+      "image": "walkthroughs/election-map.jpg",
+      "headline": [
+        "A clearer view",
+        "of the count."
+      ],
+      "summary": "A Tamil Nadu election dashboard bringing 234 constituencies, party and alliance totals, seat movement, and majority tracking into one searchable view.",
+      "stack": "TypeScript · React · Google Cloud Run",
+      "detail": "Built with a 60-second refresh interval and constituency search and filtering. The walkthrough was captured on 7 December 2026 from the deployed application. Candidate labels and constituency assignments include placeholders; it demonstrates interface behavior and does not establish verified election results.",
+      "walkthrough": "Walkthrough: switch from map to table, then search for Coimbatore. This is a dated interface demonstration."
+    }
+  ],
+  "focus": "I’m studying **forced-air cooling for avionics heat sinks with OpenFOAM**, alongside numerical methods and better engineering code. I’m drawn to the connection between a physical cooling problem and a model that can support a useful decision.",
+  "interests": "Longer term, I’m interested in aerospace and space systems: thermal management, fluid mechanics, structures, and rotating habitats.",
+  "method": "**Understand → Model → Simulate → Check → Build → Refine**",
+  "principles": "Make assumptions explicit. Check whether results make physical sense. Build the smallest useful tool, then improve it with evidence.",
+  "tools": [
+    [
+      "Engineering",
+      "OpenFOAM · ANSYS · SolidWorks · CFD · FEA · Heat Transfer"
+    ],
+    [
+      "Software",
+      "Python · TypeScript · JavaScript · React · Next.js · Java"
+    ],
+    [
+      "Workflow",
+      "Git · GitHub · VS Code · LangChain"
+    ]
+  ],
+  "contact": "I’m open to **internships and collaborations** in thermal engineering, CFD, engineering software, and applied AI. Bring a physical problem, a useful tool idea, or a workflow worth improving.",
+  "linkedin": "https://www.linkedin.com/in/surendher-r/",
+  "email": "mailto:rsurendher35@gmail.com",
+  "archive": "https://github.com/suren1013?tab=repositories",
+  "career": {
+    "resume": "https://suren1013.github.io/My-portfolio/profile.html",
+    "portfolio": "https://suren1013.github.io/My-portfolio/",
+    "verified_on": "2026-12-07"
+  },
+  "building": {
+    "name": "Resonant Engine",
+    "summary": "A C++20 dynamics and visualization engine connecting physical models, numerical propagation, and inspectable telemetry.",
+    "status": "In active development",
+    "milestone": "0.6.0 demonstrator: five workspaces, OBJ/STL visual import, and expanded numerical diagnostics.",
+    "next": "Define the post-0.6 roadmap; broader CAD import and saved complete workspaces are open directions.",
+    "updated_on": "2026-12-07",
+    "stack": "C++20 / OpenGL / ImGui + ImPlot"
+  }
 }
