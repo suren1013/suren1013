@@ -1,5 +1,26 @@
 # Profile art direction
 
+## Current profile
+
+The banner pairs a CubeSat drawing with black lettering, warm dotted paper and an orange accent. The generated illustration represents an interest in spacecraft dynamics. It does not depict a measured result or a specific hardware design. The introduction, tools, Resonant description and contact links remain selectable text in GitHub’s native theme.
+
+The browser selects `assets/cubesat-mobile.webp` through 600 CSS pixels and `assets/cubesat.webp` at wider sizes. Both banners are static. Keep the name and discipline in the text and alternative description so the profile also works without images.
+
+Edit `profile/current.json`, then run the following from the repository root with Node.js.
+
+```sh
+node tools/assemble_profile.mjs
+node tools/verify_profile.mjs
+```
+
+The assembler keeps the existing `STILL.md` link working by writing the same profile to both files. Verification checks for drift without modifying them. The old activity workflow is available for manual runs only.
+
+---
+
+# Archived design from December 2026
+
+The notes below document the earlier animated profile. Its renderers still use `profile/content.json`. The old assembly instructions describe the historical version and do not apply to the current profile.
+
 The profile uses an editorial visual system: charcoal (`#111416`), warm ivory (`#f0ece3`), muted champagne (`#c4ad83`), serif display typography and restrained sans-serif labels. The main layout uses original raster artwork and genuine project captures, with selectable Markdown for all meaningful descriptions and links.
 
 ## Preserved 3D elements

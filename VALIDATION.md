@@ -1,4 +1,14 @@
-# Validation — 7 December 2026
+# Static profile validation
+
+The local review covered the generated README and its identical still edition. The live profile has a separate publication step.
+
+- `node tools/verify_profile.mjs` checked the generated Markdown against the source, both WebP files, the five link targets, the archived capture hashes and the activity totals.
+- `python -m unittest discover -s tests -v` passed all eight calendar tests.
+- Headless Chromium displayed the local Markdown preview at 320, 390, 600, 601, 768 and 1440 CSS pixels in both light and dark themes. All 12 cases selected the expected banner without horizontal overflow. The introduction and five links remained available with the picture removed.
+- The browser loads one banner per viewport. The desktop image is 121,222 bytes and the mobile image is 114,710 bytes. GitHub’s Markdown API retained the media query, WebP sources and alt text in a representative sample. The local preview approximates GitHub’s typography and spacing.
+- The résumé, portfolio and Resonant loaded in a signed-out browser. LinkedIn showed a sign-in page, so the profile behind it remains unverified. The email target matched the existing contact address. No email was sent.
+
+# Archived validation from 7 December 2026
 
 ## Automated checks
 

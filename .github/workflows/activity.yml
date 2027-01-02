@@ -1,8 +1,7 @@
 name: Refresh public activity landscape
 
 on:
-  schedule:
-    - cron: '0 2 * * *' # 07:30 Asia/Calcutta (UTC+05:30)
+  # The static profile no longer embeds the calendar. Keep manual archive refreshes.
   workflow_dispatch:
 
 permissions:
