@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="26" viewBox="-1 -2 126 26" role="img" aria-label="Ansys Workbench">
+  <rect x="1" y="0" width="122" height="22" rx="4" fill="#30363d"/>
+  <g transform="translate(5 4) scale(.875)">
+    <path fill="#ffbe22" d="M5.9 1H10L4.4 15H.3Z"/>
+    <path fill="#fff" d="M10.7 2.7 15.9 15h-4.2L8.6 7.9Z"/>
+  </g>
+  <text x="23" y="15" fill="#f6f8fa" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" textLength="96" lengthAdjust="spacingAndGlyphs">Ansys Workbench</text>
+</svg>

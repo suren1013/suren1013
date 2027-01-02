@@ -11,14 +11,14 @@ execFileSync(process.execPath, ['tools/assemble_profile.mjs', '--check']);
 const current = read('README.md');
 assert.equal(current, read('STILL.md'));
 const profile = JSON.parse(read('profile/current.json'));
-for (const passage of [profile.intro, profile.interests, profile.project, ...profile.tools]) {
+for (const passage of [profile.intro, profile.interests, profile.project]) {
   assert.ok(current.includes(passage), 'Missing text: ' + passage);
 }
 assert.deepEqual(current.match(/^## .+$/gm), ['## Current project']);
 assert.doesNotMatch(current, /<script|<style|<iframe|<details|\.gif\b/i);
 assert.match(current, /<source media="\(max-width: 600px\)" srcset="\.\/assets\/cubesat-mobile.webp"/);
 assert.match(current, /<img src="\.\/assets\/cubesat.webp" alt="[^"]+" width="100%"/);
-const sources = [...current.matchAll(/(?:src|srcset)="([^"]+)"/g)];
+const sources = [...current.matchAll(/(?:src|srcset)="([^"]+\.webp)"/g)];
 assert.equal(sources.length, 2);
 for (const [, src] of sources) {
   assert.ok(src.startsWith('./assets/'));
@@ -29,10 +29,26 @@ for (const [, src] of sources) {
   console.log(`${src}: ${Math.round(bytes.length / 1024)} KiB`);
 }
 
-const links = [...current.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(([, text, url]) => [text, url]);
-assert.deepEqual(links.map(([label]) => label), ['Resonant', 'Résumé', 'Portfolio', 'LinkedIn', 'Email']);
-assert.equal(links[0][1], 'https://github.com/suren1013/Resonant');
-assert.deepEqual(links.slice(1), Object.entries(profile.links));
+// Each row centers independently, including after wrapping on a narrow screen.
+const rows = [...current.matchAll(/<p align="center">([\s\S]*?)<\/p>/g)];
+assert.equal(rows.length, 2);
+const sizes = new Set();
+for (const [index, [, row]] of rows.entries()) {
+  const badges = [...row.matchAll(/<img src="(\.\/assets\/badges\/[\w-]+\.svg)" alt="([^"]+)">/g)];
+  assert.deepEqual(badges.map(([, , label]) => label), index ? Object.keys(profile.links) : profile.tools);
+  for (const [, file, label] of badges) {
+    const svg = read(file);
+    assert.ok(svg.includes('aria-label="' + label + '"'), 'Incorrect badge: ' + file);
+    assert.ok(svg.includes('>' + label + '</text>'), 'Missing badge text: ' + file);
+    assert.doesNotMatch(svg, /<script|<foreignObject|href=|url\(/i);
+    if (index === 1) sizes.add(svg.match(/width="\d+" height="\d+"/)[0]);
+  }
+}
+assert.equal(sizes.size, 1, 'Contact buttons must have equal dimensions');
+assert.ok(current.includes('[Resonant](https://github.com/suren1013/Resonant)'));
+const links = [...rows[1][1].matchAll(/<a href="([^"]+)"><img [^>]*alt="([^"]+)"><\/a>/g)]
+  .map(([, url, label]) => [label, url]);
+assert.deepEqual(links, Object.entries(profile.links));
 for (const [label, url] of links) {
   assert.equal(new URL(url).protocol, label === 'Email' ? 'mailto:' : 'https:');
 }
@@ -57,4 +73,4 @@ const activity = JSON.parse(read('assets/activity-data.json'));
 assert.equal(activity.total, activity.days.reduce((sum, day) => sum + day.count, 0));
 assert.equal(activity.active_days, activity.days.filter(day => day.count > 0).length);
 assert.ok(read('assets/activity-summary.md').includes(activity.refreshed_on), 'Activity date mismatch');
-console.log('Verified profile text, responsive images, destinations, both Markdown files and archived assets.');
+console.log('Verified profile text, responsive images, badges, destinations, both Markdown files and archived assets.');

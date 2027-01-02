@@ -4,25 +4,36 @@ import { strictEqual } from 'node:assert';
 
 const root = new URL('../', import.meta.url);
 const profile = JSON.parse(readFileSync(new URL('profile/current.json', root), 'utf8'));
-const alt = profile.bannerAlt.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
-const links = Object.entries(profile.links).map(([text, url]) => `[${text}](${url})`);
+const escapeAttr = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const badge = label => {
+  const slug = label.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replaceAll('+', 'p').replaceAll(' ', '-');
+  return `<img src="./assets/badges/${slug}.svg" alt="${escapeAttr(label)}">`;
+};
+const links = Object.entries(profile.links).map(([label, url]) =>
+  `<a href="${escapeAttr(url)}">${badge(label)}</a>`);
 
 const markdown = `<picture>
   <source media="(max-width: 600px)" srcset="./assets/cubesat-mobile.webp" />
-  <img src="./assets/cubesat.webp" alt="${alt}" width="100%" />
+  <img src="./assets/cubesat.webp" alt="${escapeAttr(profile.bannerAlt)}" width="100%" />
 </picture>
 
 ${profile.intro}
 
 ${profile.interests}
 
-**Tools** &nbsp; ${profile.tools.join(' · ')}
+<p align="center">
+  <strong>Tools</strong><br>
+  ${profile.tools.map(badge).join('\n  ')}
+</p>
 
 ## Current project
 
 ${profile.project}
 
-${links.join(' · ')}
+<p align="center">
+  ${links.join('\n  ')}
+</p>
 `;
 
 for (const name of ['README.md', 'STILL.md']) {

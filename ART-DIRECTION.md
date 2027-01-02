@@ -2,7 +2,9 @@
 
 ## Current profile
 
-The banner pairs a CubeSat drawing with black lettering, warm dotted paper and an orange accent. The generated illustration represents an interest in spacecraft dynamics. It does not depict a measured result or a specific hardware design. The introduction, tools, Resonant description and contact links remain selectable text in GitHub’s native theme.
+The banner pairs a CubeSat drawing with black lettering, warm dotted paper and an orange accent. The generated illustration represents an interest in spacecraft dynamics. It does not depict a measured result or a specific hardware design. The introduction and Resonant description remain selectable text in GitHub’s native theme.
+
+The six tools and four contact links use individual SVG badges in `assets/badges/`. Each label also appears as alternative text. The badges wrap independently on small screens. The four links keep their destinations in `profile/current.json`.
 
 The browser selects `assets/cubesat-mobile.webp` through 600 CSS pixels and `assets/cubesat.webp` at wider sizes. Both banners are static. Keep the name and discipline in the text and alternative description so the profile also works without images.
 
